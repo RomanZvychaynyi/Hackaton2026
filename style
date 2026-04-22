@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenMyko</title>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            background: linear-gradient(175deg, #6cda79 30%, #298f38 50%, #148425 100%);
+
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #265527;
+            color: white;
+            z-index: 1000;
+            box-sizing: border-box;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .navbar nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .navbar nav a:hover {
+            color: #bda5a5;
+
+        }
+
+        .hero {
+            position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);  
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.hero button {
+    background: #1e4c1f;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.hero button:hover {
+    background: #46a549;
+    transform: scale(1.05);
+}
+
+.hero button a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.wave 
+{
+            position: absolute;
+            width: 150%;
+            height: 200px;
+            left: -20%;
+            border-radius: 50%;
+            opacity: 1;
+            overflow: hidden;
+        }
+
+        .wave1 
+        { background: radial-gradient(ellipse, #4289e7 50%, transparent 100%); top: 10%; transform: rotate(-10deg); 
+            border-radius: 50px;
+        }
+        .wave2 
+        { background: radial-gradient(ellipse, #235ba3 50%, transparent 100%); top: 20%; transform: rotate(-10deg); 
+            border-radius: 50px;
+        }
+        .wave3 
+        { background: radial-gradient(ellipse at center, #254c80 50%, transparent 100%); bottom: 2%; transform: rotate(8deg); 
+            border-radius: 50px;
+        }
+        .wave4 
+        { background: radial-gradient(ellipse at center, #11315a 50%, transparent 100%); bottom: 2%; transform: rotate(8deg); 
+            border-radius: 50px;}
+
+        .background-waves {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        section {
+            padding: 80px 60px;
+            background: rgb(19, 150, 65);
+            margin: 20px 0;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffffff;
+            font-size: 2rem;
+        }
+
+        p{
+            color:#fff;
+        }
+
+        .features {
+            display: flex;
+            gap: 30px;
+            justify-content: center;  
+            flex-wrap: wrap;          
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 30px;
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            text-align: center;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card p{
+            color:rgb(19, 150, 65)
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .product {
+            border: 2px solid rgb(19, 150, 65);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: rgb(255, 255, 255);
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #ddd;
+        }
+
+        .product h3 {
+            color: #139641;
+            margin: 15px 0 10px;
+        }
+
+        .product p{
+            color: #139641;
+        }
+
+        .product button {
+            background: #962121;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+
+        .product button:hover {
+            background: #b52e2e;
+        }
+
+        .client-logos {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-box {
+            width: 120px;
+            height: 60px;
+            background: #ddd;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        .logo-box:hover {
+            transform: scale(1.05);
+            background: #ccc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #060e06;
+            color: white;
+            margin-top: 40px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+            }
+            
+            .navbar nav {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            section {
+                padding: 50px 20px;
+            }
+            
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                max-width: 100%;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+                padding: 0 20px;
+            }
+        }
+        
+        .highlight {
+            animation: pulse 0.3s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); background: #fff0e6; }
+            100% { transform: scale(1); background: white; }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #139641;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   
+
+    <header class="navbar">
+        <div class="logo">GreenMyko</div>
+        
+        <nav>
+            <a href="#about">About us</a>
+            <a href="#research">Research</a>
+            <a href="#clients">Clients</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="background-waves">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+        <div class="wave wave4"></div>
+    </div>
+
+    <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="FOON.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Advanced Peptide & Weight Optimization</h1>
+        <p>Precision compounds for
+            weight management, recovery, and longevity.</p>
+        <button><a href="#products">Explore Products</a></button>
+    </div>
+    </section>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Our Laboratory</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+                We develop pharmaceutical-grade supplements based on clinical research and modern biotechnology.
+            </p>
+
+            <div class="features">
+                <div class="card">
+                    <h3>Clinical Research</h3>
+                    <p>Evidence-based development with rigorous testing protocols</p>
+                </div>
+                <div class="card">
+                    <h3> GMP Production</h3>
+                    <p>Certified manufacturing facilities ensuring highest quality</p>
+                </div>
+                <div class="card">
+                    <h3>Global Shipping</h3>
+                    <p>Worldwide distribution with fast and discreet delivery</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product" data-product-name="BPC-157">
+                    <img src="colb.jpg" alt="">                    
+                    <h3>Tirzepatide</h3>
+                    <p>“Metabolic breakthrough”</p>
+                    <button class="add-to-cart">Add to cart</button>
+                </div>
+                <div class="product" data-product-name="TB-500">
+                    <img src="colb.jpg" alt="">                    
+                    <h3>Retatrutide</h3>
+                    <p>Next-generation weight control</p>
+                    <button class="add-to-cart">Add to cart</button>
+                </div>
+                <div class="product" data-product-name="CJC-1295">
+                    <img src="colb.jpg" alt="">
+                    <h3>NAD+</h3>
+                    <p>Cellular energy & longevity</p>
+                    <button class="add-to-cart">Add to cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="research">
+            <h2>Scientific Research</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+                Our products are tested through strict laboratory protocols and third-party verification.
+                Each batch undergoes HPLC testing for purity and potency. All research is conducted
+                in accordance with international pharmaceutical standards.
+            </p>
+        </section>
+
+        <section id="clients">
+            <h2>Trusted By</h2>
+            <div class="client-logos">
+                <div class="logo-box"></div>
+                <div class="logo-box"></div>
+                <div class="logo-box"></div>
+                <div class="logo-box"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 GreenMyko — За підтримки Миколаївської ОВА.</p>
+    </footer>
+
+    
